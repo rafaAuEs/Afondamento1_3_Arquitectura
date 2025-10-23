@@ -1,0 +1,125 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{setspace}
+\setstretch{1.2}
+\usepackage{array}
+
+\title{\textbf{Documento de arquitectura de código – Wordly}}
+\author{Rafael Núñez Pedrosa}
+\date{23/10/2025}
+
+\begin{document}
+
+\maketitle
+
+\section{Introducción}
+
+\subsection{Propósito del documento}
+Este documento describe la arquitectura de código de la aplicación \textbf{Wordly}, un juego hecho en JavaFX que imita la mecánica del famoso juego Wordle. 
+Se detalla la estructura del código, las dependencias, las funciones principales y la organización general del programa.
+
+\subsection{Descripción general del sistema}
+La aplicación muestra una cuadrícula de botones donde el usuario intenta adivinar una palabra secreta de 5 letras. 
+El usuario tiene 6 intentos. Las letras correctas se marcan en color verde, las que existen en la palabra pero están en otra posición en amarillo, y las incorrectas en gris.
+
+\section{Tecnologías utilizadas}
+
+\begin{itemize}
+    \item Lenguaje: Java
+    \item Interfaz gráfica: JavaFX
+    \item Dependencias: \texttt{javafx.fxml}, \texttt{javafx.scene.control}, \texttt{java.util}
+\end{itemize}
+
+\section{Estructura general del sistema}
+
+El proyecto sigue una arquitectura simple basada en controlador, donde toda la lógica del juego se encuentra dentro de una única clase \texttt{HelloController}, que interactúa directamente con los elementos definidos en el archivo FXML.
+
+\subsection*{Componentes principales}
+
+\begin{tabular}{|p{4cm}|p{10cm}|}
+\hline
+\textbf{Componente} & \textbf{Descripción} \\
+\hline
+HelloController & Controlador principal del juego. Maneja la lógica de interacción, control de botones, validaciones y reinicio del juego. \\
+\hline
+FXML asociado & Define la interfaz gráfica, los botones y el panel donde se muestran las letras. \\
+\hline
+\end{tabular}
+
+\section{Estructura del código}
+
+El código se organiza principalmente en un solo paquete:
+
+\begin{verbatim}
+com.example.wordly
+ |-- HelloController.java
+ +-- (archivos .fxml y recursos de JavaFX)
+\end{verbatim}
+
+\subsection{Variables principales}
+
+\begin{itemize}
+    \item \texttt{List<Button> panelBotones}: lista que contiene todos los botones de la cuadrícula.
+    \item \texttt{int filaActual} y \texttt{int columnaActual}: controlan la posición actual del intento del jugador.
+    \item \texttt{String palabraSecreta}: guarda la palabra que se debe adivinar.
+    \item \texttt{List<String> diccionario}: contiene una lista fija de palabras posibles.
+    \item \texttt{Random random}: se usa para seleccionar una palabra aleatoria.
+\end{itemize}
+
+\subsection{Métodos principales}
+
+\begin{itemize}
+    \item \textbf{initialize()}: Se ejecuta al iniciar la interfaz. Crea la lista de botones, establece sus tamaños y selecciona una palabra secreta aleatoria.
+    \item \textbf{seleccionarPalabraSecreta()}: Elige una palabra aleatoria del diccionario.
+    \item \textbf{buttonClick(ActionEvent event)}: Controla todos los clics de botones (letras, ENTER y DELETE). Gestiona la escritura de letras en la cuadrícula y las acciones según el tipo de botón.
+    \item \textbf{comprobarPalabra()}: Forma la palabra que el usuario ha introducido y la compara con la palabra secreta. Cambia el color de los botones según la coincidencia.
+    \item \textbf{finJuego()}: Muestra una alerta cuando se acaban los intentos. Permite reiniciar o salir del juego.
+    \item \textbf{reiniciarJuego()}: Limpia la cuadrícula y selecciona una nueva palabra secreta.
+\end{itemize}
+
+\section{Lógica del flujo de datos}
+
+\begin{enumerate}
+    \item El programa se inicia y se selecciona una palabra secreta.
+    \item El usuario introduce letras usando los botones.
+    \item Cuando se completa una palabra (5 letras), el usuario presiona ENTER.
+    \item El sistema compara la palabra introducida con la secreta y marca los colores.
+    \item Si se acierta la palabra, se muestra una alerta de victoria.
+    \item Si no se acierta en 6 intentos, se muestra una alerta de fin del juego.
+\end{enumerate}
+
+\section{Manejo de errores y validaciones}
+
+\begin{itemize}
+    \item Se evita el error \texttt{NullPointerException} al manejar correctamente el resultado de las alertas (\texttt{Optional<ButtonType>}).
+    \item Se controlan los límites de columnas y filas para no escribir fuera del tablero.
+    \item Se validan los botones \texttt{DELETE} y \texttt{ENTER} para no producir errores de índice.
+\end{itemize}
+
+\section{Estilo y convenciones de código}
+
+\begin{itemize}
+    \item Se usan nombres descriptivos para las variables.
+    \item Comentarios en español explicando cada bloque.
+    \item Estilo de interfaz y colores definidos directamente en el código con \texttt{setStyle()}.
+\end{itemize}
+
+\section{Posibles mejoras}
+
+\begin{itemize}
+    \item Separar la lógica del juego en una clase aparte (por ejemplo, \texttt{GameLogic}) para hacer el código más modular.
+    \item Cargar el diccionario desde un archivo externo o base de datos.
+    \item Añadir soporte para más idiomas o longitudes de palabra.
+    \item Guardar el historial de partidas.
+\end{itemize}
+
+\section{Conclusión}
+
+La arquitectura del proyecto es sencilla, centrada en un solo controlador (\texttt{HelloController}) que integra tanto la lógica del juego como la gestión de la interfaz. 
+Aunque el diseño no es modular, cumple correctamente con la funcionalidad y los principios básicos de un juego de tipo Wordle en JavaFX.
+
+\end{document}
